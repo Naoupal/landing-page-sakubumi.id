@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakubumi - Liburan Tenang, Budget Tetap Aman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sakubumi: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(5,46,22,0.85) 0%, rgba(22,101,52,0.6) 50%, rgba(34,197,94,0.3) 100%);
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(5,46,22,0.7) 0%, rgba(20,83,45,0.4) 60%, rgba(22,101,52,0.2) 100%);
+        }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #16a34a, #86efac);
+            z-index: 0;
+        }
+        .step-line:last-child::after { display: none; }
+        .floating-card {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .navbar-scrolled {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .testimonial-card { transition: all 0.3s ease; }
+        .testimonial-card:hover { transform: scale(1.03); }
+        .dest-card { overflow: hidden; }
+        .dest-card img { transition: transform 0.5s ease; }
+        .dest-card:hover img { transform: scale(1.1); }
+    </style>
+</head>
+<body class="font-inter bg-white text-gray-800 overflow-x-hidden">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#beranda" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 bg-sakubumi-600 rounded-xl flex items-center justify-center group-hover:bg-sakubumi-700 transition-colors">
+                        <i class="fas fa-leaf text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl lg:text-2xl font-extrabold text-white transition-colors duration-300" id="navLogo">Sakubumi</span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#beranda" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Beranda</a>
+                    <a href="#fitur" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Fitur</a>
+                    <a href="#destinasi" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Destinasi</a>
+                    <a href="#cara-kerja" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Cara Kerja</a>
+                    <a href="#testimoni" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Testimoni</a>
+                    <a href="#tentang" class="nav-link text-white hover:text-sakubumi-300 font-medium transition-colors duration-300">Tentang</a>
+                </div>
+
+                <div class="hidden lg:block">
+                    <a href="#cta" id="navCta" class="inline-flex items-center gap-2 px-6 py-2.5 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-sakubumi-800 transition-all duration-300">
+                        Gabung Sekarang
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                    <i class="fas fa-bars text-white text-xl transition-colors duration-300" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl z-50 lg:hidden">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-sakubumi-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-lg font-extrabold text-sakubumi-800">Sakubumi</span>
+                    </div>
+                    <button id="closeMenuBtn" class="p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-times text-gray-600 text-xl"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a href="#beranda" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Beranda</a>
+                    <a href="#fitur" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Fitur</a>
+                    <a href="#destinasi" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Destinasi</a>
+                    <a href="#cara-kerja" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Cara Kerja</a>
+                    <a href="#testimoni" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Testimoni</a>
+                    <a href="#tentang" class="mobile-nav-link text-gray-700 hover:text-sakubumi-600 font-medium py-2 border-b border-gray-100">Tentang</a>
+                    <a href="#cta" class="mt-4 inline-flex items-center justify-center gap-2 px-6 py-3 bg-sakubumi-600 text-white font-semibold rounded-full hover:bg-sakubumi-700 transition-all">
+                        Gabung Sekarang
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <section id="beranda" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Tea Plantation" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <span>Trusted by 50,000+ Travelers</span>
+                    </div>
+                     
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Liburan Tenang,<br>
+                        <span class="text-sakubumi-300">Budget</span> Tetap Aman.
+                    </h1>
+                     
+                    <p class="text-lg lg:text-xl text-white/85 leading-relaxed max-w-lg">
+                        Rencanakan liburan impianmu tanpa khawatir kehabisan uang. Sakubumi membantu kamu mengatur budget perjalanan secara cerdas dan terencana.
+                    </p>
+                     
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#cta" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-sakubumi-500 text-white font-bold rounded-full hover:bg-sakubumi-400 transition-all duration-300 shadow-lg shadow-sakubumi-500/30 hover:shadow-sakubumi-400/50">
+                            Mulai Rencanakan Liburan
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+                        <a href="#fitur" class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white/60 text-white font-bold rounded-full hover:bg-white/10 transition-all duration-300">
+                            Cari Tahu Fitur
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-8 pt-4">
+                        <div class="text-center">
+                            <div class="text-2xl lg:text-3xl font-extrabold text-sakubumi-300">4.9</div>
+                            <div class="flex items-center gap-1 text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <div class="text-white/60 text-sm mt-1">Rating</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/20"></div>
+                        <div class="text-center">
+                            <div class="text-2xl lg:text-3xl font-extrabold text-sakubumi-300">50K+</div>
+                            <div class="text-white/60 text-sm mt-1">Pengguna</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/20"></div>
+                        <div class="text-center">
+                            <div class="text-2xl lg:text-3xl font-extrabold text-sakubumi-300">120K+</div>
+                            <div class="text-white/60 text-sm mt-1">Transaksi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex justify-center items-center relative">
+                    <div class="relative">
+                        <div class="absolute -top-8 -left-8 w-24 h-24 bg-sakubumi-400/30 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-sakubumi-300/20 rounded-full blur-xl"></div>
+                         
+                        <img src="iphone.png" 
+                             alt="Sakubumi App" 
+                             class="relative z-10 w-72 lg:w-80 rounded-3xl shadow-2xl drop-shadow-2xl">
+                         
+                        <div class="absolute -right-4 top-1/4 bg-white rounded-2xl p-4 shadow-xl floating-card z-20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-sakubumi-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-sakubumi-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-gray-800">Budget On Track</div>
+                                    <div class="text-xs text-sakubumi-600 font-semibold">+12% from last month</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -left-6 bottom-1/3 bg-white rounded-2xl p-4 shadow-xl floating-card z-20" style="animation-delay: 1.5s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-bell text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-gray-800">Pengingat Hemat</div>
+                                    <div class="text-xs text-gray-500">Sisa budget: Rp 2.5jt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-white/60 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="fade-in space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-sakubumi-100 text-sakubumi-700 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <i class="fas fa-info-circle"></i>
+                        Tentang Kami
+                    </div>
+                     
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
+                        Tentang Kami,<br>
+                        <span class="text-sakubumi-600">Sakubumi.</span>
+                    </h2>
+                     
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Sakubumi lahir dari pengalaman pribadi para traveler yang sering mengalami masalah budget saat liburan. Kami berkomitmen menghadirkan solusi perencanaan keuangan perjalanan yang mudah, transparan, dan menyenangkan.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 bg-sakubumi-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-sakubumi-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Perencanaan Budget Cerdas</h4>
+                                <p class="text-gray-500 text-sm mt-1">AI-powered budget allocation yang menyesuaikan dengan gaya liburanmu.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 bg-sakubumi-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-sakubumi-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Monitoring Real-Time</h4>
+                                <p class="text-gray-500 text-sm mt-1">Pantau pengeluaranmu secara real-time dengan notifikasi otomatis.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-6 h-6 bg-sakubumi-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-sakubumi-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Komunitas Traveler</h4>
+                                <p class="text-gray-500 text-sm mt-1">Bagikan pengalaman dan tips berhemat dengan komunitas traveler Indonesia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#cta" class="inline-flex items-center gap-2 mt-6 px-8 py-3.5 bg-sakubumi-600 text-white font-bold rounded-full hover:bg-sakubumi-700 transition-all duration-300 shadow-lg shadow-sakubumi-600/25">
+                        Bergabung Sekarang
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="fade-in relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1b8fafbfc-983c-4801-90a2-61b493a14394.png" 
+                             alt="Candi Bentar Bali" 
+                             class="w-full h-80 lg:h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-sakubumi-900/40 to-transparent"></div>
+                    </div>
+                     
+                    <div class="floating-card absolute -bottom-6 -left-6 lg:-left-10 bg-white rounded-2xl p-5 shadow-2xl z-20 max-w-xs">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-sakubumi-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-wallet text-sakubumi-600"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-800 text-sm">Trip Bali 2024</div>
+                                <div class="text-xs text-gray-400">7 hari perjalanan</div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-500">Target</span>
+                                    <span class="font-bold text-gray-800">Rp 15.000.000</span>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-2">
+                                    <div class="bg-sakubumi-500 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <div>
+                                    <span class="text-gray-400">Terkumpul</span>
+                                    <span class="font-bold text-sakubumi-600 block">Rp 11.250.000</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-gray-400">Sisa</span>
+                                    <span class="font-bold text-orange-500 block">Rp 3.750.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-sakubumi-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="fade-in order-2 lg:order-1">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/155d9b46a-aeb1-4082-8f16-48e777314c95.png" 
+                             alt="Sawah Terasering Bali" 
+                             class="w-full h-80 lg:h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-sakubumi-900/20 to-transparent"></div>
+                    </div>
+                </div>
+
+                <div class="fade-in order-1 lg:order-2 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Masalah Umum
+                    </div>
+                     
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">
+                        Niat Healing,<br>
+                        <span class="text-red-500">Malah Stres Duluan?</span>
+                    </h2>
+                     
+                    <p class="text-gray-600 text-lg">
+                        Banyak traveler mengalami masalah keuangan saat liburan. Berikut adalah pain points yang sering terjadi:
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-times text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Overbudget Tanpa Sadar</h4>
+                                <p class="text-gray-500 text-sm mt-1">Pengeluaran membengkak karena tidak ada tracking yang jelas selama perjalanan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-times text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Itinerary Berantakan</h4>
+                                <p class="text-gray-500 text-sm mt-1">Tidak ada perencanaan yang matang, waktu terbuang sia-sia mencari tempat.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-times text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Dana Menipis di Tengah Jalan</h4>
+                                <p class="text-gray-500 text-sm mt-1">Uang habis sebelum liburan selesai, terpaksa pulang lebih awal.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-times text-red-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Stress Urusan Keuangan</h4>
+                                <p class="text-gray-500 text-sm mt-1">Alih-alih menikmati liburan, malah pusing memikirkan pengeluaran.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="fade-in space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-sakubumi-100 text-sakubumi-700 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <i class="fas fa-lightbulb"></i>
+                        Solusi Kami
+                    </div>
+                     
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
+                        Tenang, Ada<br>
+                        <span class="text-sakubumi-600">Sakubumi!</span>
+                    </h2>
+                     
+                    <p class="text-gray-600 text-lg">
+                        Dengan fitur-fitur cerdas kami, liburan impianmu jadi lebih terencana dan menyenangkan tanpa khawatir soal budget.
+                    </p>
+
+                    <div class="space-y-5 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-sakubumi-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-halved text-sakubumi-600 text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Budget Aman & Terkontrol</h4>
+                                <p class="text-gray-500 mt-1">Sistem alokasi budget otomatis dengan notifikasi jika pengeluaran mendekati batas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-sakubumi-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-location-dot text-sakubumi-600 text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Rekomendasi Sesuai Budget</h4>
+                                <p class="text-gray-500 mt-1">Dapatkan rekomendasi destinasi, hotel, dan restoran yang sesuai dengan budgetmu.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-sakubumi-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-chart-pie text-sakubumi-600 text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Analisis & Laporan Lengkap</h4>
+                                <p class="text-gray-500 mt-1">Lihat visualisasi pengeluaranmu dengan grafik yang mudah dipahami.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#fitur" class="inline-flex items-center gap-2 mt-6 px-8 py-3.5 border-2 border-sakubumi-600 text-sakubumi-700 font-bold rounded-full hover:bg-sakubumi-600 hover:text-white transition-all duration-300">
+                        Lihat Semua Fitur
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="fade-in">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/180d5ddd8-a7f3-4ecd-b524-8667a4e06bb3.png" 
+                             alt="Pemandangan Alam Hijau" 
+                             class="w-full h-80 lg:h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-l from-sakubumi-900/30 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-20 lg:py-28 bg-sakubumi-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 bg-sakubumi-100 text-sakubumi-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-sparkles"></i>
+                    Fitur Unggulan
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">
+                    Fitur Unggulan <span class="text-sakubumi-600">Sakubumi</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Semua yang kamu butuhkan untuk merencanakan liburan impian dengan budget yang terkontrol.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-wallet text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Smart Budgeting</h3>
+                    <p class="text-gray-500 leading-relaxed">Alokasi budget otomatis berdasarkan kategori pengeluaran perjalananmu.</p>
+                </div>
+
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-route text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Itinerary Planner</h3>
+                    <p class="text-gray-500 leading-relaxed">Buat rencana perjalanan harian dengan estimasi biaya yang transparan.</p>
+                </div>
+
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bell text-orange-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Smart Reminder</h3>
+                    <p class="text-gray-500 leading-relaxed">Notifikasi cerdas untuk mengingatkan pengeluaran dan target saving.</p>
+                </div>
+
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-bar text-pink-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Visual Report</h3>
+                    <p class="text-gray-500 leading-relaxed">Grafik dan chart interaktif untuk memantau pola pengeluaranmu.</p>
+                </div>
+
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-piggy-bank text-teal-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Tabungan Trip</h3>
+                    <p class="text-gray-500 leading-relaxed">Fitur tabungan khusus untuk trip impianmu dengan progress tracking.</p>
+                </div>
+
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-sm">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Split Bill</h3>
+                    <p class="text-gray-500 leading-relaxed">Bagi tagihan dengan teman perjalanan secara adil dan transparan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinasi" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 bg-sakubumi-100 text-sakubumi-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-globe-asia"></i>
+                    Destinasi Populer
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">
+                    Jelajahi Kota <span class="text-sakubumi-600">Favoritmu</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Temukan destinasi impianmu dengan estimasi budget yang sudah kami siapkan.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/13ac21404-3ea5-4e26-96e5-1adfa644251c.png" 
+                             alt="Bali" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 3jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Bali</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Pulau Dewata, Bali</p>
+                        <p class="text-gray-600 text-sm mt-2">Destinasi wisata terpopuler dengan pantai, pura, dan budaya yang memukau.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-400 ml-1">4.9</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">1.2K+ trips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1e5baba73-1a7e-4586-8689-5cb25ed9fa66.png" 
+                             alt="Nusa Penida" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 2jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Nusa Penida</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Klungkung, Bali</p>
+                        <p class="text-gray-600 text-sm mt-2">Surga tersembunyi dengan tebing dramatis dan pantai kristal yang menakjubkan.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-400 ml-1">4.8</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">856 trips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1a3577b85-c6bb-4b7f-8dbb-1cb8f9683241.png" 
+                             alt="Candi Borobudur" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 1.5jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Candi Borobudur</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Magelang, Jawa Tengah</p>
+                        <p class="text-gray-600 text-sm mt-2">Candi Buddha terbesar di dunia, warisan budaya dunia UNESCO yang megah.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-400 ml-1">4.9</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">2.1K+ trips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1d6266b54-d4f4-4313-a7d0-e896a7dbbe2d.png" 
+                             alt="Tugu Jogja" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 1jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Tugu Jogja</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Yogyakarta, DIY</p>
+                        <p class="text-gray-600 text-sm mt-2">Ikon kota Yogyakarta dengan budaya Jawa yang kaya dan kuliner legendaris.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-400 ml-1">4.7</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">1.8K+ trips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1634f7642-727d-46b9-b62b-e72a43bf9af1.png" 
+                             alt="Danau Toba" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 2.5jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Danau Toba</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Sumatera Utara</p>
+                        <p class="text-gray-600 text-sm mt-2">Danau vulkanik terbesar di dunia dengan Pulau Samosir yang memesona.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-400 ml-1">4.8</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">654 trips</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dest-card card-hover bg-white rounded-3xl overflow-hidden shadow-sm group cursor-pointer">
+                    <div class="relative overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/1fc946635-799d-4e08-bfb9-11f1d6826162.png" 
+                             alt="Raja Ampat" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-sakubumi-700">
+                            <i class="fas fa-tag mr-1"></i> Mulai 5jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900">Raja Ampat</h3>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt text-sakubumi-500 mr-1"></i> Papua Barat</p>
+                        <p class="text-gray-600 text-sm mt-2">Surga bawah laut dunia dengan keanekaragaman hayati laut yang luar biasa.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-gray-400 ml-1">5.0</span>
+                            </div>
+                            <span class="text-sakubumi-600 text-sm font-semibold">432 trips</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cara-kerja" class="py-20 lg:py-28 bg-sakubumi-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 bg-sakubumi-100 text-sakubumi-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-route"></i>
+                    Cara Kerja
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">
+                    Cara Kerja <span class="text-sakubumi-600">Sakubumi</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Hanya 4 langkah mudah untuk memulai perjalanan hematmu.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+                <div class="fade-in relative text-center group">
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
+                            <span class="text-2xl font-extrabold text-blue-600">1</span>
+                        </div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fas fa-calculator text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Tentukan Budget</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Masukkan total budget liburanmu dan kami akan membantu mengalokasikannya.</p>
+                    </div>
+                    <div class="hidden lg:block absolute top-10 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-blue-200 to-purple-200"></div>
+                </div>
+
+                <div class="fade-in relative text-center group" style="transition-delay: 0.1s;">
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-200 transition-colors">
+                            <span class="text-2xl font-extrabold text-purple-600">2</span>
+                        </div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fas fa-map-marked-alt text-purple-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Pilih Destinasi</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Pilih destinasi impianmu dari katalog destinasi populer kami.</p>
+                    </div>
+                    <div class="hidden lg:block absolute top-10 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-purple-200 to-orange-200"></div>
+                </div>
+
+                <div class="fade-in relative text-center group" style="transition-delay: 0.2s;">
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-orange-200 transition-colors">
+                            <span class="text-2xl font-extrabold text-orange-600">3</span>
+                        </div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fas fa-piggy-bank text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Simpan & Pantau</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Tabung dana perjalananmu dan pantau progress secara real-time.</p>
+                    </div>
+                    <div class="hidden lg:block absolute top-10 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-orange-200 to-green-200"></div>
+                </div>
+
+                <div class="fade-in relative text-center group" style="transition-delay: 0.3s;">
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-200 transition-colors">
+                            <span class="text-2xl font-extrabold text-green-600">4</span>
+                        </div>
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fas fa-plane-departure text-green-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Nikmati Liburan!</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Saatnya menikmati liburan tanpa khawatir soal budget lagi!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 bg-yellow-50 text-yellow-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                    <i class="fas fa-comments"></i>
+                    Testimoni
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">
+                    Apa Kata <span class="text-sakubumi-600">Mereka?</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Ribuan traveler sudah merasakan manfaat Sakubumi. Ini cerita mereka.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Sakubumi benar-benar mengubah cara saya merencanakan liburan. Dulu selalu overbudget, sekarang semua terkontrol. Liburan ke Bali jadi lebih menyenangkan!"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/102f7dcdd-1d7b-4921-98f9-a708ac6df67b.png" 
+                             alt="Putri Maharani" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Putri Maharani</h4>
+                            <p class="text-gray-400 text-sm">Travel Blogger</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Fitur split bill-nya sangat membantu saat traveling bareng teman-teman. Tidak ada lagi drama soal siapa bayar apa. Sangat recommended!"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/168ed0174-391a-46fb-b9c9-0143f0a7366b.png" 
+                             alt="Rizky Pratama" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Rizky Pratama</h4>
+                            <p class="text-gray-400 text-sm">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Sebagai ibu rumah tangga, Sakubumi membantu saya merencanakan liburan keluarga dengan budget yang ketat. Sekarang liburan jadi lebih terencana!"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                        <img src="https://image.qwenlm.ai/public_source/0386c462-be24-4c7a-a548-31667491a54d/11168a7e2-0fee-4967-8213-c5953c7248f7.png" 
+                             alt="Siti Nurhaliza" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Siti Nurhaliza</h4>
+                            <p class="text-gray-400 text-sm">Ibu Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="relative py-20 lg:py-28 bg-sakubumi-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-sakubumi-400 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-sakubumi-500 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-sakubumi-300 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-semibold text-sakubumi-200">
+                    <i class="fas fa-rocket"></i>
+                    Mulai Sekarang
+                </div>
+                 
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                    Uang disaku Bumi Injak <span class="text-sakubumi-300">Bersama Sakubumi</span> Rencanakan petualanganmu,<br>
+                    biarkan kami menjaga dompetmu!
+                </h2>
+                 
+                <p class="text-lg lg:text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
+                    Bergabung dengan 50,000+ traveler yang sudah merasakan liburan tanpa stres keuangan. Daftar sekarang, gratis!
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#" class="inline-flex items-center gap-2 px-10 py-4 bg-white text-sakubumi-800 font-bold rounded-full hover:bg-sakubumi-50 transition-all duration-300 shadow-lg hover:shadow-xl text-lg">
+                        Mulai Daftar Akun
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#fitur" class="inline-flex items-center gap-2 px-10 py-4 border-2 border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition-all duration-300 text-lg">
+                        <i class="fas fa-play-circle"></i>
+                        Lihat Demo
+                    </a>
+                </div>
+
+                <div class="flex items-center justify-center gap-8 pt-8">
+                    <div class="flex items-center gap-2 text-white/60">
+                        <i class="fas fa-check-circle text-sakubumi-400"></i>
+                        <span class="text-sm">Gratis selamanya</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-white/60">
+                        <i class="fas fa-check-circle text-sakubumi-400"></i>
+                        <span class="text-sm">Tanpa kartu kredit</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-white/60">
+                        <i class="fas fa-check-circle text-sakubumi-400"></i>
+                        <span class="text-sm">Setup 2 menit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-sakubumi-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-9 h-9 bg-sakubumi-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Sakubumi</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">
+                        Aplikasi perencanaan keuangan liburan yang membantu traveler Indonesia berwisata tanpa khawatir soal budget.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-sakubumi-600 transition-colors">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-sakubumi-600 transition-colors">
+                            <i class="fab fa-twitter text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-sakubumi-600 transition-colors">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-sakubumi-600 transition-colors">
+                            <i class="fab fa-tiktok text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-white mb-6">Produk</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Fitur Utama</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Smart Budgeting</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Itinerary Planner</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Split Bill</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Tabungan Trip</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Harga & Paket</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-white mb-6">Perusahaan</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Karir</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-white mb-6">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Keamanan Data</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">Cookie Policy</a></li>
+                        <li><a href="#" class="text-white/50 hover:text-sakubumi-400 text-sm transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-white/40 text-sm">
+                        &copy; 2026 Sakubumi. All rights reserved.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="text-white/40 hover:text-sakubumi-400 text-sm transition-colors">Kebijakan Privasi</a>
+                        <a href="#" class="text-white/40 hover:text-sakubumi-400 text-sm transition-colors">Syarat Layanan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-sakubumi-600 text-white rounded-full shadow-lg hover:bg-sakubumi-700 transition-all duration-300 opacity-0 invisible z-50 flex items-center justify-center">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('navLogo');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navCta = document.getElementById('navCta');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Saat scroll ke bawah (Navbar Putih Solid, Teks Hijau Tua)
+                navbar.classList.add('navbar-scrolled');
+                
+                navLogo.classList.remove('text-white');
+                navLogo.classList.add('text-sakubumi-800');
+                
+                menuIcon.classList.remove('text-white');
+                menuIcon.classList.add('text-sakubumi-800');
+                
+                mobileMenuBtn.classList.remove('hover:bg-white/10');
+                mobileMenuBtn.classList.add('hover:bg-sakubumi-50');
+                
+                navCta.classList.remove('border-white', 'text-white', 'hover:bg-white', 'hover:text-sakubumi-800');
+                navCta.classList.add('border-sakubumi-600', 'text-sakubumi-700', 'hover:bg-sakubumi-600', 'hover:text-white');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white', 'hover:text-sakubumi-300');
+                    link.classList.add('text-sakubumi-800', 'hover:text-sakubumi-600');
+                });
+            } else {
+                // Saat kembali ke posisi paling atas (Navbar Transparan, Teks Putih)
+                navbar.classList.remove('navbar-scrolled');
+                
+                navLogo.classList.remove('text-sakubumi-800');
+                navLogo.classList.add('text-white');
+                
+                menuIcon.classList.remove('text-sakubumi-800');
+                menuIcon.classList.add('text-white');
+                
+                mobileMenuBtn.classList.remove('hover:bg-sakubumi-50');
+                mobileMenuBtn.classList.add('hover:bg-white/10');
+                
+                navCta.classList.add('border-white', 'text-white', 'hover:bg-white', 'hover:text-sakubumi-800');
+                navCta.classList.remove('border-sakubumi-600', 'text-sakubumi-700', 'hover:bg-sakubumi-600', 'hover:text-white');
+
+                navLinks.forEach(link => {
+                    link.classList.add('text-white', 'hover:text-sakubumi-300');
+                    link.classList.remove('text-sakubumi-800', 'hover:text-sakubumi-600');
+                });
+            }
+        });
+
+        // Mobile menu
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
